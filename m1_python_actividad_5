@@ -1,0 +1,135 @@
+# Sistema de Gestión Académica
+
+# Lista global donde guardaremos los estudiantes
+estudiantes = []   # Cada estudiante será un diccionario: {"id": 1, "nombre": "...", "edad": 20, "documento": "..."}
+
+
+# Funciones del Módulo 1: Gestión de Estudiantes
+
+def registrar_estudiante():
+    print("Registrar Estudiante")
+    
+    try:
+        id_est = int(input("Ingrese el ID del estudiante: "))
+    except:
+        print("El ID debe ser un número.")
+        return
+    
+    nombre = input("Ingrese el nombre: ")
+    edad = input("Ingrese la edad: ")
+    documento = input("Ingrese el documento: ")
+
+    estudiante = {
+        "id": id_est,
+        "nombre": nombre,
+        "edad": edad,
+        "documento": documento
+    }
+
+    estudiantes.append(estudiante)
+    print("Estudiante registrado con éxito.")
+
+def listar_estudiantes():
+    print("Lista de Estudiantes")
+
+    if not estudiantes:
+        print("No hay estudiantes registrados.")
+        return
+
+    for est in estudiantes:
+        print(f"ID: {est['id']} - Nombre: {est['nombre']} - Edad: {est['edad']} - Documento: {est['documento']}")
+
+
+def consultar_estudiante():
+    print("Consultar Estudiante por ID")
+    try:
+        buscar_id = int(input("Ingrese el ID del estudiante: "))
+    except:
+        print("Debe ingresar un número.")
+        return
+
+    for est in estudiantes:
+        if est["id"] == buscar_id:
+            print(f"Encontrado: {est}")
+            return
+
+    print("No existe un estudiante con ese ID.")
+
+
+def eliminar_estudiante():
+    print("Eliminar Estudiante")
+    
+    try:
+        eliminar_id = int(input("Ingrese el ID del estudiante a eliminar: "))
+    except:
+        print("Debe ingresar un número.")
+        return
+
+    for est in estudiantes:
+        if est["id"] == eliminar_id:
+            estudiantes.remove(est)
+            print(" Estudiante eliminado.")
+            return
+
+    print("No se encontró ningún estudiante con ese ID.")
+
+
+
+def menu_gestion_estudiantes():
+    while True:
+        print("""
+--- Gestión de Estudiantes ---
+1. Registrar estudiante
+2. Listar estudiantes
+3. Consultar estudiante por ID
+4. Eliminar estudiante
+5. Volver al menú principal
+""")
+        opcion = input("Seleccione una opción: ")
+
+        if opcion == "1":
+            registrar_estudiante()
+        elif opcion == "2":
+            listar_estudiantes()
+        elif opcion == "3":
+            consultar_estudiante()
+        elif opcion == "4":
+            eliminar_estudiante()
+        elif opcion == "5":
+            break
+        else:
+            print("❌ Opción no válida.")
+
+
+
+# ------------------------------
+# Menú Principal
+# ------------------------------
+
+def menu_principal():
+    while True:
+        print("""
+======================================
+     SISTEMA DE GESTIÓN ACADÉMICA
+======================================
+1. Gestión de Estudiantes
+2. Gestión de Materias
+3. Asignaciones (Estudiante ↔ Materias)
+4. Notas y Calificaciones
+5. Reportes y Estadísticas
+6. Salir
+""")
+
+        opcion = input("Seleccione una opción: ")
+
+        if opcion == "1":
+            menu_gestion_estudiantes()
+        elif opcion == "6":
+            print("Saliendo del sistema...")
+            break
+        else:
+            print("⚠ Módulo aún no implementado. Vamos paso a paso 😊")
+            
+
+# Ejecutar el programa
+menu_principal()
